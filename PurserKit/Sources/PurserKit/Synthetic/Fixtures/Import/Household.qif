@@ -1,0 +1,89 @@
+!Account
+NEveryday Checking
+TBank
+^
+NHoliday Fund
+TBank
+^
+NStore Card
+TCCard
+^
+!Account
+NEveryday Checking
+TBank
+^
+!Type:Bank
+D01/05/2016
+T1500.00
+PSynthetic Employer
+LSalary
+C*
+^
+D02/03/2016
+T-42.10
+PSynthetic Grocer
+LGroceries
+^
+D03/09/2016
+T-18.40
+PSynthetic Cafe
+LDining:Coffee
+C*
+^
+D04/01/2016
+T-200.00
+PSynthetic Transfer
+L[Holiday Fund]
+C*
+^
+D05/02/2016
+T-12.00
+PSynthetic Kiosk
+L???
+C*
+^
+D06/11/2016
+T-45.00
+PSynthetic Toys
+LBoard Games
+C*
+^
+D12/20/2026
+T-25.00
+PSynthetic Check 102
+LGifts
+^
+!Account
+NHoliday Fund
+TBank
+^
+!Type:Bank
+D04/01/2016
+T200.00
+PSynthetic Transfer
+L[Everyday Checking]
+C*
+^
+!Account
+NStore Card
+TCCard
+^
+!Type:CCard
+D05/03/2016
+T64.10
+PSynthetic Grocer
+LGroceries
+C*
+^
+D05/09/2016
+T22.35
+PSynthetic Books
+LGifts
+C*
+^
+D05/15/2016
+T9.99
+PSynthetic Cafe
+LDining:Coffee
+C*
+^

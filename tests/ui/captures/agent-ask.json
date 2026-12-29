@@ -1,0 +1,5 @@
+{
+  "test": "AgentTests/testCaptureAsk",
+  "web": "accounts",
+  "press": ["Ask about this page"]
+}

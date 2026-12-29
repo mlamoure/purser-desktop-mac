@@ -1,0 +1,7 @@
+{
+  "test": "AnalysisCaptureTests/testPerformance",
+  "web": "investments?tab=performance",
+  "press": [
+    "3M"
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "test": "PrintTests/testThePrintPanelOffersRowsAndMemos",
+  "web": "transactions"
+}

@@ -1,0 +1,27 @@
+#!/bin/bash
+# Builds the app and prints where it is.
+#
+#   scripts/build              # Debug
+#   scripts/build --release    # Release
+#   scripts/build --archive build/release/Purser.xcarchive 621
+#                              # Release, as an archive with this build number (scripts/release/build)
+set -euo pipefail
+source "$(dirname "$0")/lib/kit.sh"
+
+configuration=Debug
+case "${1:-}" in
+  "") ;;
+  --release) configuration=Release ;;
+  --archive)
+    [ $# -eq 3 ] || { echo "usage: scripts/build --archive <file.xcarchive> <build number>" >&2; exit 2; }
+    step "project" project generate_project
+    step "archive (Release, build $3)" archive \
+      xcode -scheme Purser -configuration Release -archivePath "$2" CURRENT_PROJECT_VERSION="$3" archive
+    exit ;;
+  *) echo "usage: scripts/build [--release]" >&2; exit 2 ;;
+esac
+
+step "project" project generate_project
+step "build ($configuration)" "build-$configuration" \
+  xcode -scheme Purser -configuration "$configuration" build
+echo "build/DerivedData/Build/Products/$configuration/Purser.app"

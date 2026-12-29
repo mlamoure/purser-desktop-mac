@@ -1,0 +1,4 @@
+{
+  "test": "ImportTests/testCaptureResult",
+  "web": "import"
+}

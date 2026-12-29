@@ -1,0 +1,8 @@
+{
+  "test": "AccountOptionsCaptureTests/testDay",
+  "web": "accounts/{liabilities.card}",
+  "press": [
+    "Account options",
+    "Statement closing day"
+  ]
+}

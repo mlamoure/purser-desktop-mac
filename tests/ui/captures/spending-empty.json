@@ -1,0 +1,5 @@
+{
+  "test": "SpendingTests/testCaptureEmpty",
+  "web": "spending",
+  "profile": "suite"
+}

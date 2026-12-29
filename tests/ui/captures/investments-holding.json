@@ -1,0 +1,7 @@
+{
+  "test": "InvestmentsCaptureTests/testByHolding",
+  "web": "investments",
+  "press": [
+    "Holding"
+  ]
+}

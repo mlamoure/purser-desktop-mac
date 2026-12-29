@@ -1,0 +1,47 @@
+#!/bin/bash
+# Generates the typed client in Sources/PurserAPI from api/openapi.json, which is an exact
+# copy of the supported server release's file.
+#
+#   scripts/generate-api           # write it
+#   scripts/generate-api --check   # fail when the committed client is stale, or when
+#                                  # info.version is not a release
+#
+# The generator is pinned in api/generator and built once into build/generator.
+set -euo pipefail
+source "$(dirname "$0")/lib/common.sh"
+
+check=false
+case "${1:-}" in
+  "") ;;
+  --check) check=true ;;
+  *) echo "usage: scripts/generate-api [--check]" >&2; exit 2 ;;
+esac
+
+target=Sources/PurserAPI
+out="$build/api"
+generator=(swift build --package-path api/generator --scratch-path "$build/generator"
+  --cache-path "$build/PackageCache/swiftpm" --configuration release
+  --product swift-openapi-generator --only-use-versions-from-resolved-file)
+
+generate() {
+  rm -rf "$out" && mkdir -p "$out/client" &&
+    "$python" api/prepare.py api/openapi.json "$out/openapi.json" "$out/config.yaml" &&
+    "$("${generator[@]}" --show-bin-path)/swift-openapi-generator" generate "$out/openapi.json" \
+      --config "$out/config.yaml" --output-directory "$out/client"
+}
+
+compare() {
+  diff -rq "$out/client" "$target" ||
+    { echo "error: $target is stale: run scripts/generate-api"; return 1; }
+}
+
+step "version" version "$python" scripts/lib/check_version.py
+step "generator" generator "${generator[@]}"
+step "generate" generate generate
+if $check; then
+  step "client is current" compare compare
+else
+  rm -f "$target"/*.swift
+  cp "$out/client/"*.swift "$target/"
+  echo "wrote $target"
+fi

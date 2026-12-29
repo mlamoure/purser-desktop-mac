@@ -1,0 +1,14 @@
+{
+  "test": "ImportTests/testCaptureCategories",
+  "web": "import",
+  "press": [
+    [
+      "File to import",
+      "Import/Household.qif"
+    ],
+    [
+      "Filter categories",
+      ""
+    ]
+  ]
+}

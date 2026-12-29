@@ -1,0 +1,19 @@
+#!/bin/bash
+# Captures screens in light and dark, at the default and the minimum size, on macOS 27 and 26,
+# beside the web's page on the same synthetic data. Nothing appears on this Mac.
+#
+#   scripts/capture smoke        # writes build/captures/smoke/sheet.png and index.html
+#   scripts/capture bills budgets accounts   # one test machine per system for all of them
+#
+# tests/ui/captures/<screen>.json names a screen's test and web page.
+set -euo pipefail
+source "$(dirname "$0")/lib/kit.sh"
+
+# Not exported: with PURSERKIT_PATH set, the project would be made without the pinned package.
+capture() { PURSERKIT_PATH=$kit exec "$python" tests/ui/captures/capture.py "$@"; }
+
+case " $* " in *" -h "* | *" --help "* | "  ") capture --help ;; esac
+step "project" project generate_project
+step "build UI tests" build-ui \
+  xcode -scheme PurserUITests -configuration Debug build-for-testing
+capture "$@"

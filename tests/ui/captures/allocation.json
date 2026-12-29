@@ -1,0 +1,7 @@
+{
+  "test": "AnalysisCaptureTests/testAllocation",
+  "web": "investments?tab=allocation",
+  "press": [
+    "3M"
+  ]
+}

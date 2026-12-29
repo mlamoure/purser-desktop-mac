@@ -1,0 +1,4 @@
+{
+  "test": "SettingsDataTests/testCaptureRules",
+  "web": "settings/rules"
+}

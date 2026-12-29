@@ -1,0 +1,148 @@
+#!/bin/bash
+# Makes the download: build/release/Purser-<version>.dmg, with the app and a link to Applications.
+#
+#   scripts/release/build               # signed with a Developer ID, from a clean checkout
+#   scripts/release/build --notarize    # then sent to Apple; waits half an hour for the answer
+#   scripts/release/build --unsigned    # signed ad hoc: for tests on this Mac's own machines only
+#
+# Signing reads two PEM files: PURSER_SIGN_KEY_FILE (the private key) and PURSER_SIGN_CERT_FILE (its
+# "Developer ID Application" certificate). They go into a keychain made for this run, outside the
+# list of keychains this Mac searches, and deleted at the end. PURSER_PROVISION_PROFILE_FILE is the
+# Developer ID provisioning profile for the app and that certificate; it goes into the app, so that
+# its sign-in is kept in the data-protection keychain. Notarizing: see scripts/release/notarize.
+#
+# For the test that one build replaces another (tests/release/install.py):
+#   --build-number <n> --output <folder>
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+PATH=/usr/bin:/bin:/usr/sbin:/sbin:$PATH  # the system's openssl, not another one
+
+stop() { echo "error: $*" >&2; exit 1; }
+usage() {
+  echo "usage: scripts/release/build [--unsigned | --notarize] [--build-number <n>] [--output <folder>]" >&2
+  exit 2
+}
+
+# The one rule for the build number: how many commits the built one contains, itself included. It
+# rises with every merge and nobody has to remember it.
+build_number() {
+  [ "$(git rev-parse --is-shallow-repository)" = false ] ||
+    stop "this checkout has only part of the history, so its build number would be wrong: git fetch --unshallow"
+  git rev-list --count HEAD
+}
+
+signed=yes notarize=no number='' output=build/release
+while [ $# -gt 0 ]; do
+  case $1 in
+    --unsigned) signed=no ;;
+    --notarize) notarize=yes ;;
+    --build-number) number=${2:-}; [[ $number =~ ^[1-9][0-9]*$ ]] || usage; shift ;;
+    --output) output=${2:-}; [ -n "$output" ] || usage; shift ;;
+    *) usage ;;
+  esac
+  shift
+done
+[ "$signed$notarize" != noyes ] || usage
+
+if [ $signed = yes ]; then
+  [ -f "${PURSER_SIGN_KEY_FILE:-}" ] && [ -f "${PURSER_SIGN_CERT_FILE:-}" ] ||
+    stop "PURSER_SIGN_KEY_FILE and PURSER_SIGN_CERT_FILE must name a Developer ID key and certificate (or use --unsigned)"
+  [ -f "${PURSER_PROVISION_PROFILE_FILE:-}" ] ||
+    stop "PURSER_PROVISION_PROFILE_FILE must name a Developer ID provisioning profile (or use --unsigned)"
+  [ -z "$(git status --porcelain)" ] || stop "the checkout has changes that are in no commit; a release is built from a commit"
+  [ -z "${PURSERKIT_PATH:-}" ] || stop "PURSERKIT_PATH is set; a release is built with the pinned package"
+fi
+
+version=$(sed -n 's/^MARKETING_VERSION *= *//p' App/Config/Version.xcconfig)
+[ -n "$version" ] || stop "App/Config/Version.xcconfig has no MARKETING_VERSION"
+[ -n "$number" ] || number=$(build_number)
+mkdir -p "$output"
+output=$(cd "$output" && pwd)
+app="$output/Purser.app" image="$output/Purser-$version.dmg"
+# Nothing of an earlier build may pass for this one.
+rm -rf "$app" "$output/Purser.xcarchive" "$image" "$image.submission"
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/purser-release.XXXXXX")
+chmod 700 "$work"
+keychain="$work/signing.keychain-db"
+clean_up() {
+  [ ! -e "$keychain" ] || security delete-keychain "$keychain" 2>/dev/null || true
+  rm -rf "$work"
+}
+trap clean_up EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM HUP
+
+# Puts the key and the certificate where codesign finds them, and sets `identity`.
+open_keychain() {
+  local password
+  password=$(openssl rand -hex 16)
+  # Both passwords guard files that live as long as this run; `security` takes them only as arguments.
+  export PACK_PASSWORD
+  PACK_PASSWORD=$(openssl rand -hex 16)
+  (umask 077 && openssl pkcs12 -export -inkey "$PURSER_SIGN_KEY_FILE" -in "$PURSER_SIGN_CERT_FILE" \
+    -out "$work/identity.p12" -passout env:PACK_PASSWORD 2>/dev/null) ||
+    stop "the signing key and the certificate do not belong together, or one is no PEM file"
+  security create-keychain -p "$password" "$keychain"
+  security set-keychain-settings -lut 7200 "$keychain"
+  security unlock-keychain -p "$password" "$keychain"
+  security import "$work/identity.p12" -k "$keychain" -P "$PACK_PASSWORD" -T /usr/bin/codesign >/dev/null
+  rm -f "$work/identity.p12"
+  unset PACK_PASSWORD
+  # Lets codesign use the key without asking the person at this Mac.
+  security set-key-partition-list -S apple-tool:,apple: -s -k "$password" "$keychain" >/dev/null 2>&1
+  identity=$(security find-identity -v -p codesigning "$keychain" | awk '/"Developer ID Application/ { print $2; exit }')
+  [ -n "$identity" ] || stop "the certificate is no valid Developer ID Application certificate"
+}
+
+# sign <what> [codesign options]
+sign() {
+  local what=$1 said
+  shift
+  if [ $signed = yes ]; then
+    set -- "$@" --timestamp --keychain "$keychain" --sign "$identity"
+  else
+    set -- "$@" --timestamp=none --sign -
+  fi
+  said=$(codesign --force "$@" "$what" 2>&1) || stop "codesign: $said"
+}
+
+entitlements=App/Config/Purser.entitlements
+if [ $signed = yes ]; then
+  entitlements="$work/entitlements.plist"
+  openssl x509 -in "$PURSER_SIGN_CERT_FILE" -outform DER -out "$work/certificate.der" 2>/dev/null ||
+    stop "PURSER_SIGN_CERT_FILE is no certificate in a PEM file"
+  bundle=$(sed -n 's/^ *PRODUCT_BUNDLE_IDENTIFIER: *//p' project.yml | head -1)
+  scripts/release/entitlements "$bundle" "$PURSER_PROVISION_PROFILE_FILE" "$work/certificate.der" >"$entitlements"
+fi
+
+scripts/build --archive "$output/Purser.xcarchive" "$number"
+ditto "$output/Purser.xcarchive/Products/Applications/Purser.app" "$app"
+
+if [ $signed = yes ]; then
+  open_keychain
+  # Its content alone, without attributes of the file.
+  cat "$PURSER_PROVISION_PROFILE_FILE" >"$app/Contents/embedded.provisionprofile"
+fi
+sign "$app" --options runtime --entitlements "$entitlements"
+scripts/release/check-app "$app"
+
+# makehybrid writes the image from the folder. `hdiutil create` would mount it on this Mac to fill it.
+mkdir "$work/image"
+ditto "$app" "$work/image/Purser.app"
+ln -s /Applications "$work/image/Applications"
+hdiutil makehybrid -quiet -hfs -hfs-volume-name Purser -o "$work/plain.dmg" "$work/image"
+scripts/release/clean-image "$work/plain.dmg"
+hdiutil convert -quiet -format ULFO -o "$image" "$work/plain.dmg"
+sign "$image"
+codesign --verify --strict "$image"
+clean_up
+
+echo "ok    Purser $version, build $number$([ $signed = yes ] || echo ', signed ad hoc: for tests only')"
+echo "${image#"$PWD/"}"
+if [ $notarize = yes ]; then
+  scripts/release/notarize submit "$image"
+  scripts/release/notarize finish --wait 30 "$image"
+elif [ $signed = yes ]; then
+  echo "Next: scripts/release/notarize submit ${image#"$PWD/"}"
+fi

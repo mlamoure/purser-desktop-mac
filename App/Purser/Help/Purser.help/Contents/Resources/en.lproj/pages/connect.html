@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Connect to your server</title>
+<meta name="description" content="Pair this Mac with your Purser server and sign in.">
+<meta name="keywords" content="pair, link, fingerprint, certificate, sign in, sign out, device, signed-in devices, connect a device, local network, set up, new server, setup code, encryption key, one-time code, forgotten password, version, update, certificate warning, trusted address, reverse proxy, tailscale">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav><a href="../index.html">Purser Help</a></nav>
+<h1><a name="connect"></a>Connect to your server</h1>
+<p>Purser for Mac works with one Purser server, over HTTPS. You connect it once.</p>
+<ol>
+<li>In Purser on the web, open Settings → Agents &amp; API → Signed-in devices → Connect a device, and copy the link. For a new server, or when nobody can sign in on the web, run <code>purser admin connect-link</code> on the machine Purser runs on, and copy the link it prints. With Docker Compose the command is <code>docker compose exec purser purser admin connect-link</code>.</li>
+<li>On this Mac, open the link, or choose <span class="menu">Purser › Connect to a Server…</span> and paste it. You can also type the server's https address.</li>
+<li>If your server uses Purser's own certificate, compare the fingerprint with the one that <code>purser admin connect-link</code> prints on the server. If they are the same, click Trust This Server. If they differ, click Cancel.</li>
+<li>Give this Mac a name and click Sign In with Your Browser. Sign in there as you always do and allow the device. If your browser shows a certificate warning, stop there and read the next part.</li>
+</ol>
+<h2>If your server uses Purser's own certificate</h2>
+<p>Purser for Mac knows this certificate by the fingerprint you compared. Your browser does not know it, and you sign in in the browser. If the browser shows a certificate warning, stop there: do not go past it, and do not type your password.</p>
+<p>Give Purser a trusted HTTPS address first, with a reverse proxy or Tailscale. Then get a new link and connect this Mac with it. In the sign-in step, Give Purser a Trusted HTTPS Address opens the instructions. Never add Purser's certificate to the certificates that your Mac or your browser trusts.</p>
+<h2>Set up a new server</h2>
+<p>You can set up a new server from this Mac alone. Get its link with <code>purser admin connect-link</code>, as above, and open or paste it: when nobody has set the server up yet, the same window takes you through it in six steps. First you create the admin account with the setup code that Purser printed in its log. Then you sign in with your browser, store the encryption key, and connect your bank and your AI agent, now or later. If you stop half way, the setup goes on where you left it the next time you sign in.</p>
+<p>Purser shows the encryption key only until you confirm that you have stored it. Keep it in your password manager: without it your encrypted data cannot be read.</p>
+<h2>If you have a one-time code</h2>
+<p>If you forgot your password, or never had one, ask an administrator of your Purser for a one-time code. In the sign-in step click Use a One-Time Code…, enter the code and choose a password. Then sign in as usual.</p>
+<p>When you are signed in on this Mac, open <span class="menu">Purser › Settings…</span>, choose General and click Change Password…: there, one-time code opens the same form.</p>
+<h2>If the server's identity changed</h2>
+<p>Purser stops when the server does not present the certificate authority this Mac is paired with. If Purser was reinstalled or its database reset, get a new link in one of the two ways above and pair this Mac again. After a reinstall nobody can sign in on the web yet, so use the command. If neither happened, do not pair again: something may be intercepting the connection.</p>
+<h2>If the versions do not fit</h2>
+<p>Purser says whether this app or the server needs the update, and shows both versions. You stay signed in. After the update, click Try Again.</p>
+<h2>If macOS asks about the local network</h2>
+<p>When your server is on your own network, macOS asks whether Purser may find devices there. Purser needs this to reach the server. You can change the answer in System Settings, under Privacy &amp; Security › Local Network.</p>
+<h2>Sign out</h2>
+<p>Choose <span class="menu">Purser › Sign Out</span>. This Mac stays paired with the server, so signing in again takes one step. To sign out a Mac you no longer have, open <span class="menu">Purser › Settings…</span> and choose Devices, which Purser on the web calls Signed-in devices.</p>
+<p><span class="menu">Purser › Connect to a Server…</span> connects to another server, and signs this Mac out of the first one.</p>
+</body>
+</html>

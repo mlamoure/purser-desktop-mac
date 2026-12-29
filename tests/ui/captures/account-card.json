@@ -1,0 +1,4 @@
+{
+  "test": "AccountCaptureTests/testCard",
+  "web": "accounts/{liabilities.harbor_card}"
+}

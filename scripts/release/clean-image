@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Takes the icon positions out of a raw disk image that `hdiutil makehybrid -hfs` made.
+
+    scripts/release/clean-image <raw image>
+
+makehybrid gives every file and folder the Finder position -1,-1. macOS shows that as an attribute
+(com.apple.FinderInfo) on each of them, also on a copy in Applications, and `codesign --verify --strict`
+then refuses the app. Nothing else in the image is changed, and nothing is mounted.
+"""
+
+import mmap
+import struct
+import sys
+
+HEADER = 1024  # the volume header's place in a volume
+NOWHERE = b"\xff\xff\xff\xff"
+
+
+def volume_start(image) -> int:
+    """makehybrid puts a partition map before the volume."""
+    for start in range(0, min(len(image), 1 << 20), 512):
+        if image[start + HEADER:start + HEADER + 4] == b"H+\x00\x04":
+            return start
+    raise SystemExit("error: there is no HFS+ volume in this image")
+
+
+def clean(image) -> int:
+    """The number of files and folders whose position it took out."""
+    start = volume_start(image)
+    header = image[start + HEADER:start + HEADER + 512]
+    block, = struct.unpack_from(">I", header, 40)
+    files, folders = struct.unpack_from(">II", header, 32)
+    size, _, blocks = struct.unpack_from(">QII", header, 272)  # the catalog: its size, then its extents
+    places: list[int] = []  # of each of the catalog's blocks in the image
+    for first, count in struct.iter_unpack(">II", header[288:352]):
+        places += [start + (first + n) * block for n in range(count)]
+    if len(places) != blocks or size > blocks * block:
+        raise SystemExit("error: the image's catalog is in more pieces than this script reads")
+    node_size, = struct.unpack_from(">H", image, places[0] + 32)
+    if node_size % block and block % node_size:
+        raise SystemExit("error: the image's catalog has nodes of an unexpected size")
+
+    def place(offset: int) -> int:
+        return places[offset // block] + offset % block
+
+    def read(offset: int, length: int) -> bytes:
+        return b"".join(image[place(at):place(at) + 1] for at in range(offset, offset + length))
+
+    found = cleaned = 0
+    node, = struct.unpack(">I", read(24, 4))  # the first leaf; each one names the next
+    while node:
+        at = node * node_size
+        following, count = struct.unpack(">I", read(at, 4))[0], struct.unpack(">H", read(at + 10, 2))[0]
+        for index in range(1, count + 1):
+            record = at + struct.unpack(">H", read(at + node_size - 2 * index, 2))[0]
+            data = record + 2 + struct.unpack(">H", read(record, 2))[0]
+            if struct.unpack(">H", read(data, 2))[0] not in (1, 2):  # neither a folder nor a file
+                continue
+            found += 1
+            position = data + 48 + 10  # in the Finder information, which starts at 48
+            if read(position, 4) == NOWHERE:
+                for offset in range(position, position + 4):
+                    image[place(offset)] = 0
+                cleaned += 1
+        node = following
+    # The header does not count the volume's own folder.
+    if found != files + folders + 1:
+        raise SystemExit(f"error: the image's catalog has {found} entries, its header says {files + folders + 1}")
+    return cleaned
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        sys.exit("usage: scripts/release/clean-image <raw image>")
+    with open(sys.argv[1], "r+b") as file, mmap.mmap(file.fileno(), 0) as image:
+        clean(image)

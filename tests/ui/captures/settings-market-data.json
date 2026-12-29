@@ -1,0 +1,4 @@
+{
+  "test": "SettingsDataTests/testCaptureMarketData",
+  "web": "settings/market-data"
+}

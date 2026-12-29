@@ -1,0 +1,4 @@
+{
+  "test": "AccountOptionsCaptureTests/testCash",
+  "web": "accounts/{assets.brokerage}"
+}

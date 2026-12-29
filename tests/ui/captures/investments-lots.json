@@ -1,0 +1,11 @@
+{
+  "test": "TaxCaptureTests/testImport",
+  "web": "accounts/{assets.taxable_brokerage}?tab=tax",
+  "press": [
+    "Import lots",
+    [
+      "File",
+      "build/lots/lots.csv"
+    ]
+  ]
+}

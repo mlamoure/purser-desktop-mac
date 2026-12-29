@@ -1,0 +1,5 @@
+{
+  "test": "AgentTests/testCaptureConversation",
+  "web": "accounts",
+  "press": ["Ledger Helper", "What is this charge"]
+}

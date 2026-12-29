@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Prints the entitlements of a release: App/Config/Purser.entitlements and what the Keychain needs.
+
+    scripts/release/entitlements <bundle identifier> <provisioning profile> <signing certificate, DER>
+
+With the three it adds, the app keeps its sign-in in the data-protection keychain, which admits it by its
+signature. macOS starts an app that claims them only with a Developer ID provisioning profile in it that
+allows them, so they come from the profile: anybody's certificate and profile will do. Fails, with a plain
+sentence, when the profile is not for this app, this certificate or this time.
+"""
+
+import datetime
+import plistlib
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+APPLICATION, TEAM, GROUPS = ("com.apple.application-identifier", "com.apple.developer.team-identifier",
+                             "keychain-access-groups")
+
+
+def stop(words: str):
+    raise SystemExit(f"error: the provisioning profile {words}")
+
+
+def read_profile(file: str) -> dict:
+    done = subprocess.run(["security", "cms", "-D", "-i", file], capture_output=True)
+    try:
+        return plistlib.loads(done.stdout)
+    except plistlib.InvalidFileException:
+        stop(f"cannot be read: {file}")
+
+
+def allows(pattern: str, value: str) -> bool:
+    return value.startswith(pattern[:-1]) if pattern.endswith("*") else value == pattern
+
+
+def added(bundle: str, profile: dict, certificate: bytes) -> dict:
+    allowed = profile.get("Entitlements", {})
+    if not profile.get("ProvisionsAllDevices") or "OSX" not in profile.get("Platform", []):
+        stop("is not a Developer ID profile for Mac apps")
+    # Its dates are in UTC, without saying so.
+    if profile["ExpirationDate"] <= datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None):
+        stop(f"expired on {profile['ExpirationDate']:%Y-%m-%d}")
+    if certificate not in profile.get("DeveloperCertificates", []):
+        stop("is for another signing certificate")
+    team = allowed.get(TEAM, "")
+    application = f"{profile['ApplicationIdentifierPrefix'][0]}.{bundle}"
+    if not team or not allows(allowed.get(APPLICATION, ""), application):
+        stop(f"is not for {bundle}")
+    if not any(allows(group, application) for group in allowed.get(GROUPS, [])):
+        stop(f"does not allow the keychain access group {application}")
+    return {APPLICATION: application, TEAM: team, GROUPS: [application]}
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 4:
+        sys.exit("usage: scripts/release/entitlements <bundle identifier> <provisioning profile> <certificate, DER>")
+    own = plistlib.loads((ROOT / "App/Config/Purser.entitlements").read_bytes())
+    more = added(sys.argv[1], read_profile(sys.argv[2]), Path(sys.argv[3]).read_bytes())
+    sys.stdout.buffer.write(plistlib.dumps(own | more))

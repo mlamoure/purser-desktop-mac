@@ -1,0 +1,4 @@
+{
+  "test": "AccountCaptureTests/testEmpty",
+  "web": "accounts/{assets.new_checking}"
+}

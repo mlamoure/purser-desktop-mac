@@ -1,0 +1,4 @@
+{
+  "test": "BillsTests/testCapture",
+  "web": "schedules"
+}

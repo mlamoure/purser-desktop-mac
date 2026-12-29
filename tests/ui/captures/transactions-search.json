@@ -1,0 +1,4 @@
+{
+  "test": "TransactionsCaptureTests/testCaptureSearch",
+  "web": "transactions?q=coffee"
+}

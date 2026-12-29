@@ -1,0 +1,5 @@
+{
+  "test": "BudgetsTests/testCaptureNew",
+  "web": "budgets",
+  "press": ["New"]
+}

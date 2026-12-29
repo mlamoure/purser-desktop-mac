@@ -1,0 +1,9 @@
+{
+  "test": "TaxCaptureTests/testSellLots",
+  "web": "investments?tab=tax",
+  "press": [
+    "What if I sell",
+    "EXTM · Taxable",
+    "Choose lots"
+  ]
+}

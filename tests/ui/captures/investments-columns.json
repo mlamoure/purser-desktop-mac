@@ -1,0 +1,8 @@
+{
+  "test": "TaxCaptureTests/testColumnSet",
+  "web": "investments",
+  "press": [
+    "Your sets",
+    "New set"
+  ]
+}

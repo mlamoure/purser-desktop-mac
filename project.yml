@@ -1,0 +1,160 @@
+# XcodeGen: scripts/check and scripts/build generate Purser.xcodeproj from this file. The project is
+# never committed. Sources are folders, so a new file needs no change here.
+name: Purser
+options:
+  bundleIdPrefix: io.github.mlamoure
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+  indentWidth: 4
+  tabWidth: 4
+  usesTabs: false
+
+# The version lives only in Version.xcconfig.
+configFiles:
+  Debug: App/Config/Version.xcconfig
+  Release: App/Config/Version.xcconfig
+
+settings:
+  base:
+    ARCHS: arm64
+    SWIFT_VERSION: "6.0"
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+    GCC_TREAT_WARNINGS_AS_ERRORS: YES
+    # Local builds are signed ad hoc; scripts/release/build signs the archive again.
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+
+packages:
+  PurserKit:
+    path: PurserKit
+
+targets:
+  Purser:
+    type: application
+    platform: macOS
+    sources:
+      - path: App/Purser
+        excludes:
+          # The build phase below puts it in the app, whole and with its index.
+          - Help/Purser.help
+    postBuildScripts:
+      - name: Purser Help and third-party notices
+        script: '"$SRCROOT/scripts/lib/bundle_help.sh"'
+        basedOnDependencyAnalysis: false
+    dependencies:
+      - package: PurserKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.mlamoure.Purser
+        INFOPLIST_FILE: App/Config/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/Config/Purser.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        # App/Purser/Resources/Icon/AppIcon.icon; the other candidates are in App/Icon.
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+      configs:
+        Release:
+          # Xcode adds get-task-allow (a debugger may attach) to local builds; a release has only
+          # the entitlements in the file.
+          CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+
+  # No host application: the app's sources are compiled into the bundle, so running these tests
+  # never starts the app. tests/app/Support/OffScreen.swift keeps their windows off the screen.
+  PurserAppTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: App/Purser
+        excludes:
+          - App/main.swift
+          - Help/Purser.help
+      - tests/app
+    dependencies:
+      - package: PurserKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.mlamoure.Purser.AppTests
+        GENERATE_INFOPLIST_FILE: YES
+        # Runs before every test and keeps their windows off the screen.
+        INFOPLIST_KEY_NSPrincipalClass: OffScreenBundle
+
+  # Built by scripts/check, run only inside a virtual machine.
+  PurserUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - tests/ui/PurserUITests
+    dependencies:
+      - target: Purser
+      # The kit's tests drive the gallery.
+      - target: PurserGallery
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.mlamoure.Purser.UITests
+        GENERATE_INFOPLIST_FILE: YES
+
+  # Never shipped: shows each piece of App/Purser/Kit alone.
+  PurserGallery:
+    type: application
+    platform: macOS
+    sources:
+      - path: App/Purser/Kit
+      # The benchmark draws the register's own rows.
+      - path: App/Purser/Pages/Account/RegisterItem.swift
+        optional: true
+      - App/Purser/Resources
+      - tests/ui/Gallery
+    dependencies:
+      - package: PurserKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.mlamoure.Purser.Gallery
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSPrincipalClass: NSApplication
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+
+schemes:
+  Purser:
+    build:
+      targets:
+        Purser: all
+        PurserAppTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - PurserAppTests
+    archive:
+      config: Release
+
+  PurserGallery:
+    build:
+      targets:
+        PurserGallery: all
+
+  # What scripts/check builds. Its test action holds the app tests only: a UI test must never start
+  # on a person's desktop.
+  Check:
+    build:
+      targets:
+        Purser: all
+        PurserGallery: all
+        PurserAppTests: [test]
+        PurserUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - PurserAppTests
+
+  PurserUITests:
+    build:
+      targets:
+        Purser: all
+        PurserUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - PurserUITests

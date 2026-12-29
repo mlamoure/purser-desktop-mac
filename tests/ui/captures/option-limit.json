@@ -1,0 +1,8 @@
+{
+  "test": "AccountOptionsCaptureTests/testLimit",
+  "web": "accounts/{liabilities.card}",
+  "press": [
+    "Account options",
+    "Set credit limit"
+  ]
+}

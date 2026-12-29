@@ -1,0 +1,25 @@
+#!/bin/bash
+# Names what this Mac is missing to build and test PurserKit. Installs nothing.
+set -uo pipefail
+source "$(dirname "$0")/lib/python.sh"
+
+missing=0
+need() { echo "missing: $1"; missing=1; }
+
+[ "$(uname -s)" = Darwin ] || { echo "PurserKit builds on a Mac only."; exit 1; }
+
+if version=$(xcodebuild -version 2>/dev/null | sed -n 's/^Xcode //p') && [ -n "$version" ]; then
+  [ "${version%%.*}" -ge 27 ] || need "Xcode 27 or later (this is $version)"
+  xcodebuild -license check >/dev/null 2>&1 ||
+    need "agreement to Xcode's licence: sudo xcodebuild -license accept"
+  xcodebuild -showsdks 2>/dev/null | grep -q -- '-sdk iphoneos' ||
+    need "the iOS platform: xcodebuild -downloadPlatform iOS"
+else
+  need "Xcode 27 or later, selected with: sudo xcode-select -s /Applications/Xcode.app"
+fi
+swift format --version >/dev/null 2>&1 || need "swift format (part of Xcode)"
+find_python || need "$python_needed"
+command -v git >/dev/null || need "Git (part of Xcode's command line tools)"
+
+[ $missing -eq 0 ] && echo "ok    everything needed is installed"
+exit $missing

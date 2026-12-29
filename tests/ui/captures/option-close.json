@@ -1,0 +1,8 @@
+{
+  "test": "AccountOptionsCaptureTests/testClose",
+  "web": "accounts/{liabilities.card}",
+  "press": [
+    "Account options",
+    "Close"
+  ]
+}

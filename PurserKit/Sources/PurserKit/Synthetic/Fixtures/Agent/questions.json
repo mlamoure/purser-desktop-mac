@@ -1,0 +1,175 @@
+{
+ "many": {
+  "question": [
+   "Compare these.",
+   "Which did better over the period, and why?"
+  ],
+  "change": []
+ },
+ "allocation": {
+  "question": [
+   "How has my mix changed over the last five years?",
+   "What is inside the unclassified part?",
+   "Which holdings would I change to get to 70% stocks?",
+   "How far is my mix from my target?"
+  ],
+  "change": [
+   "Classify my unclassified holdings.",
+   "Set my target mix to the shares I give you."
+  ]
+ },
+ "allocation.unclassified": {
+  "question": [
+   "What is inside the unclassified part?"
+  ],
+  "change": [
+   "Classify these from each fund's fact sheet."
+  ]
+ },
+ "chart.asset_mix": {
+  "question": [
+   "How has my mix changed over the last five years?"
+  ],
+  "change": []
+ },
+ "chart.investment_performance": {
+  "question": [
+   "What drove the change over this period?",
+   "How much of this is money I added, and how much is growth?",
+   "What happened at the biggest drop?"
+  ],
+  "change": []
+ },
+ "chart": {
+  "question": [
+   "What drove the change over this period?",
+   "What stands out here?",
+   "How does this compare with the period before?"
+  ],
+  "change": []
+ },
+ "figure": {
+  "question": [
+   "How is this figure worked out?",
+   "Why am I ahead of or behind the benchmark?",
+   "Which holdings helped most and which hurt?",
+   "How do I compare with my target mix?"
+  ],
+  "change": []
+ },
+ "holding": {
+  "question": [
+   "Why did this move over the period?",
+   "How has it done since I first bought it?"
+  ],
+  "change": [
+   "Bring this holding's lots up to date from my broker.",
+   "Record a sale of this holding."
+  ]
+ },
+ "lot.not_in_a_lot": {
+  "question": [
+   "Which purchases are behind these shares?"
+  ],
+  "change": [
+   "Add the missing lots from my broker's records."
+  ]
+ },
+ "lot.over_count": {
+  "question": [
+   "Which sale took these shares?"
+  ],
+  "change": [
+   "Add the closed lots from my broker's realized gains report."
+  ]
+ },
+ "lot": {
+  "question": [
+   "When does this lot turn long-term?",
+   "Is this a good lot to sell first?"
+  ],
+  "change": [
+   "Correct this lot's cost basis."
+  ]
+ },
+ "performance_breakdown": {
+  "question": [
+   "What drove the change over this period?",
+   "Why did this do better or worse than the rest?",
+   "How much of this is money I added, and how much is growth?"
+  ],
+  "change": []
+ },
+ "sale.no_lot": {
+  "question": [
+   "Why does this sale have no term?",
+   "Does this match my 1099-B?"
+  ],
+  "change": [
+   "Reverse this sale."
+  ]
+ },
+ "sale": {
+  "question": [
+   "How were this sale's gain and term worked out?",
+   "Does this match my 1099-B?"
+  ],
+  "change": [
+   "Reverse this sale."
+  ]
+ },
+ "sell_estimate": {
+  "question": [
+   "Why is part of this gain short-term?",
+   "How would selling by highest cost compare?",
+   "When would these lots be long-term?"
+  ],
+  "change": []
+ },
+ "tax_summary.losses": {
+  "question": [
+   "Which losses could I use?",
+   "What should I do before year end?"
+  ],
+  "change": [
+   "Bring my lots up to date from the broker."
+  ]
+ },
+ "tax_summary": {
+  "question": [
+   "What should I do before year end?",
+   "Which losses could I use?",
+   "Why is my short-term gain so high?"
+  ],
+  "change": [
+   "Bring my lots up to date from the broker."
+  ]
+ },
+ "tax_summary.sold": {
+  "question": [
+   "Why is my short-term gain so high?",
+   "Does this match my 1099-B?"
+  ],
+  "change": [
+   "Bring my lots up to date from the broker."
+  ]
+ },
+ "tax_summary.turning_long": {
+  "question": [
+   "Which of these would I wait to sell until they turn long-term?",
+   "What should I do before year end?"
+  ],
+  "change": [
+   "Bring my lots up to date from the broker."
+  ]
+ },
+ "tax_summary.unsold_holding": {
+  "question": [
+   "How much of this gain is short-term, and when does it turn long-term?",
+   "Which lots of this holding would a sale draw first?"
+  ],
+  "change": [
+   "Bring this holding's lots up to date from my broker."
+  ]
+ }
+}

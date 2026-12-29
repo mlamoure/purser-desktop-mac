@@ -1,0 +1,8 @@
+{
+  "test": "AccountOptionsCaptureTests/testType",
+  "web": "accounts/{assets.harbor_checking}",
+  "press": [
+    "Account options",
+    "Account type"
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "test": "BudgetsTests/testCaptureYear",
+  "web": "budgets?period=2026"
+}

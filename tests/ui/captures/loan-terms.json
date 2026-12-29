@@ -1,0 +1,7 @@
+{
+  "test": "LoanPropertyCaptureTests/testTerms",
+  "web": "accounts/{liabilities.mortgage}",
+  "press": [
+    "Edit terms"
+  ]
+}

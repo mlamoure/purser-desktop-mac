@@ -1,0 +1,1 @@
+[{"symbol":"BTC","skip_providers":false,"aliases":{},"kind":"crypto"},{"symbol":"EXPLAN","skip_providers":true,"aliases":{},"kind":"security"},{"symbol":"VOD","skip_providers":false,"aliases":{"eodhd":"VOD.LSE"},"kind":"security"}]

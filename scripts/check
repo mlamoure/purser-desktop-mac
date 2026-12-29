@@ -1,0 +1,34 @@
+#!/bin/bash
+# The gate before every push: format, script and release tests, that nothing in the app makes a network
+# connection of its own, that no retired word is shown, the version, app build, app tests, and that
+# the tests left nothing on this Mac. The PurserKit package has a check of its own.
+#
+#   scripts/check
+#   PURSERKIT_PATH=../purser-kit-swift scripts/check   # with that checkout, not the pinned revision
+#
+# Prints one line per step, or the errors of the step that failed. Never opens a window: UI tests
+# are built here and run only in a virtual machine.
+set -euo pipefail
+source "$(dirname "$0")/lib/kit.sh"
+
+[ $# -eq 0 ] || { echo "usage: scripts/check" >&2; exit 2; }
+
+step "format" format format_lint
+step "script tests" scripts "$python" -m unittest discover -s tests/scripts
+step "release tests" release "$python" -m unittest discover -s tests/release
+step "network connections" sessions "$python" "$kit/scripts/lib/check_sessions.py" App
+step "words" words "$python" "$kit/scripts/lib/check_words.py" App README.md
+step "version" version "$python" "$kit/scripts/lib/check_version.py" App/Config/Version.xcconfig
+step "project" project generate_project
+
+start_watching
+app_tests() {
+  step "app build" build xcode -scheme Check -configuration Debug build-for-testing
+  step "app tests" tests xcode -scheme Check -configuration Debug test-without-building
+}
+# In the background, so that a failed step ends only itself.
+app_tests & app_check=$!
+failed=0
+wait $app_check || failed=1
+watches || failed=1
+exit $failed

@@ -1,0 +1,1 @@
+{"status":422,"answer":{"detail":"activating this transfer_link rule would link 3 historical pair(s) with legs up to 3 days apart; re-send with confirm_links=3 to proceed"}}

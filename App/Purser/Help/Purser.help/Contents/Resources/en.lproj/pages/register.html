@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Work in the register</title>
+<meta name="description" content="Add, edit, clear, find and void transactions in an account.">
+<meta name="keywords" content="transaction, add, edit, memo, category, cleared, reconcile, void, restore, filter, search, sort, columns, balance">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav><a href="../index.html">Purser Help</a></nav>
+<h1><a name="register"></a>Work in the register</h1>
+<p>Click an account in the sidebar to open its register. The balance and its chart are at the top, the transactions below.</p>
+<h2>Add a transaction</h2>
+<p>Choose <span class="menu">File › New Transaction</span> (<kbd>⌘N</kbd>). A row opens at the top with today's date. Fill in the payee, the category and the amount, and choose Money Out or Money In. Tab moves to the next field, Return saves and Escape cancels.</p>
+<h2>Edit a transaction</h2>
+<p>Select its row and press Return. Change the date, payee, category, amount or memo in the row, then press Return again.</p>
+<p>When you change the date, payee or amount of a transaction that came from your bank, Purser first shows what the edit does to the account's balance and which matches it removes. Nothing changes until you agree.</p>
+<h2>Clear and reconcile</h2>
+<p>Click the mark at the start of a row, or choose <span class="menu">Transaction › Mark as Cleared</span> (<kbd>⌃⌘C</kbd>). <span class="menu">Account › Reconcile…</span> checks the account against a statement.</p>
+<h2>Find transactions</h2>
+<p><span class="menu">Edit › Find…</span> (<kbd>⌘F</kbd>) searches the account. <span class="menu">Edit › Search Every Account…</span> (<kbd>⌥⌘F</kbd>) searches all of them. The Filter button in the toolbar narrows the list, and each filter that is on shows under the toolbar, where you can remove it.</p>
+<p>Click a column's header to sort by it, and again to reverse the order. <span class="menu">View › Columns</span> shows and hides columns, and <span class="menu">View › Show Memos</span> gives each memo its own line. Balances show only while the register is in date order.</p>
+<h2>Void a transaction</h2>
+<p><span class="menu">Transaction › Void…</span> keeps a transaction in the history but no longer counts it. <span class="menu">View › Show Voided</span> shows it, and <span class="menu">Transaction › Restore</span> brings it back.</p>
+<h2>Undo</h2>
+<p><span class="menu">Edit › Undo</span> (<kbd>⌘Z</kbd>) takes back what you type in a field, until you save it. To correct a change that is saved, change it again.</p>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "test": "AccountEditingCaptureTests/testReview",
+  "web": "accounts/{assets.harbor_checking}",
+  "press": [
+    "More actions for Contoso Coffee",
+    "Edit transaction…",
+    [
+      "Amount",
+      "-7.45"
+    ],
+    "Review edit"
+  ]
+}

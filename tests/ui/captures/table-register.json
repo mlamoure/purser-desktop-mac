@@ -1,0 +1,4 @@
+{
+  "test": "TableCaptureTests/testRegister",
+  "web": "accounts/{assets.checking}"
+}

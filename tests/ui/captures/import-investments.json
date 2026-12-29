@@ -1,0 +1,20 @@
+{
+  "test": "ImportTests/testCaptureInvestments",
+  "web": "import",
+  "press": [
+    [
+      "File to import",
+      "Import/Household-quicken.data"
+    ],
+    [
+      "Into Purser account for Old Savings",
+      "Leave out"
+    ],
+    "Next",
+    [
+      "Where ??? goes",
+      "No category"
+    ],
+    "Next"
+  ]
+}

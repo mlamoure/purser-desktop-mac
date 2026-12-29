@@ -1,0 +1,4 @@
+{
+  "test": "SettingsCaptureTests/testAskBefore",
+  "web": "settings/agents/ask-before"
+}

@@ -1,0 +1,8 @@
+{
+  "test": "InvestmentsCaptureTests/testBuy",
+  "web": "accounts/{assets.roth_ira}?tab=positions",
+  "press": [
+    "More actions for EXIN",
+    "Record buy"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "test": "TransactionsCaptureTests/testCaptureNew",
+  "web": "transactions",
+  "press": [
+    "Add transaction"
+  ]
+}

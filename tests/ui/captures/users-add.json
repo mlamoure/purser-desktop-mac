@@ -1,0 +1,4 @@
+{
+  "test": "SettingsAdministratorsCaptureTests/testCaptureAddUser",
+  "web": "settings/users"
+}

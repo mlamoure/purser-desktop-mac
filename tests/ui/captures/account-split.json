@@ -1,0 +1,8 @@
+{
+  "test": "AccountEditingCaptureTests/testSplit",
+  "web": "accounts/{assets.harbor_checking}",
+  "press": [
+    "More actions for Northwind Grocers",
+    "Split…"
+  ]
+}

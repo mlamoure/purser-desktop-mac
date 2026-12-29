@@ -1,0 +1,5 @@
+// The app's version, in this one place. MARKETING_VERSION is the server release this app supports:
+// it equals info.version in the PurserKit package's api/openapi.json (scripts/check
+// compares the two).
+MARKETING_VERSION = 2027.1.0
+CURRENT_PROJECT_VERSION = 1

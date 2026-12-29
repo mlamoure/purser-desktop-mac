@@ -1,0 +1,4 @@
+{
+  "test": "AccountCaptureTests/testClosed",
+  "web": "accounts/{assets.old_savings}"
+}

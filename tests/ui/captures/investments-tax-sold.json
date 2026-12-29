@@ -1,0 +1,7 @@
+{
+  "test": "TaxCaptureTests/testTaxEnd",
+  "web": "investments?tab=tax",
+  "press": [
+    "Purser estimates no tax"
+  ]
+}

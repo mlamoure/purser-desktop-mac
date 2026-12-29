@@ -1,0 +1,12 @@
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+*.xcresult
+__pycache__/
+STATUS-*.md
+PR-*.md
+REVIEW-*.md

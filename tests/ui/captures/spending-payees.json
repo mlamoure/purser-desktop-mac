@@ -1,0 +1,4 @@
+{
+  "test": "SpendingTests/testCapturePayees",
+  "web": "spending?view=payees&period=custom&start=2026-12-01&end=2026-12-26"
+}

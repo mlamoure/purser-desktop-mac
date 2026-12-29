@@ -1,0 +1,13 @@
+#!/bin/bash
+# Times the release app on an account of 50,000 transactions, then the table kit alone, in the macOS
+# test machines. Prints one line for each interaction and fails when a budget is missed
+# (DESIGN.md §12). Nothing appears on this Mac.
+#
+#   scripts/bench                    # macOS 27, then 26
+#   scripts/bench --os 27 --only app # app or table
+#
+# What else keeps this Mac busy shows in the times, so each system's first line says how busy it is.
+# The marks and the results stay in build/ui/bench-<version>/.
+set -euo pipefail
+source "$(dirname "$0")/lib/kit.sh"
+exec "$python" scripts/lib/bench.py "$@"

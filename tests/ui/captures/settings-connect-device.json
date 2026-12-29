@@ -1,0 +1,4 @@
+{
+  "test": "SettingsCaptureTests/testDevices",
+  "web": "settings/agents/devices"
+}

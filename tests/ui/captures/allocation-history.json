@@ -1,0 +1,8 @@
+{
+  "test": "AnalysisCaptureTests/testAllocationHistory",
+  "web": "investments?tab=allocation",
+  "press": [
+    "3M",
+    "Mix over time"
+  ]
+}

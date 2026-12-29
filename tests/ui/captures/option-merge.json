@@ -1,0 +1,4 @@
+{
+  "test": "AccountOptionsCaptureTests/testMerge",
+  "web": "accounts/{assets.joint_checking}"
+}

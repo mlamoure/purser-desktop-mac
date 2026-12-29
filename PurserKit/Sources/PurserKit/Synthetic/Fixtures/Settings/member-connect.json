@@ -1,0 +1,1 @@
+{"link":"purser://connect?url=https://purser.example.com:8443&fp=sha256:45a24dcbbce21c36d7e04f32a9dda57cc0a0f307e1433a1fb5e24a3ec87aca7e","url":"https://purser.example.com:8443","trust":"purser_ca","fingerprint":"sha256:45a24dcbbce21c36d7e04f32a9dda57cc0a0f307e1433a1fb5e24a3ec87aca7e"}

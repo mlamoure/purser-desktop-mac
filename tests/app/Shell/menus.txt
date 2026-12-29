@@ -1,0 +1,15 @@
+The menu bar, menu by menu. MenuBarTests holds the app to it: a command that is added to
+CommandTable.menus, renamed or given other keys changes its line here in the same change.
+
+| Menu | Commands |
+|---|---|
+| Purser | About Purser · Settings… ⌘, · Check for Updates… · Connect to a Server… · Sign Out · Services · Hide ⌘H · Quit ⌘Q |
+| File | New Transaction ⌘N · New Scheduled Transaction… ⇧⌘N · New Window ⌥⌘N · New Tab ⌘T · Budget ▸ · Import… ⇧⌘I · Export… ⇧⌘E · Share… · Close Window ⌘W · Page Setup… ⇧⌘P · Print… ⌘P |
+| Edit | Undo ⌘Z · Redo ⇧⌘Z · Cut, Copy, Paste · Duplicate ⌘D · Delete ⌘⌫ · Select All ⌘A · Find… ⌘F · Find Next ⌘G · Use Selection for Find ⌘E · Search Every Account… ⌥⌘F |
+| View | the page's views (All Activity, Not Cleared, Upcoming) · Next View ⇧⌘] · Previous View ⇧⌘[ · Show or Hide Sidebar ⌃⌘S · Show or Hide Agent ⌥⌘A · Show or Hide Balance Chart ⌥⌘B · Columns · Sort By · Filter… · Period ▸ · Show Memos · Show Voided · Show Hidden Accounts · Show Closed Accounts · Show Estimate Details · Customize Toolbar… · Enter Full Screen |
+| Go | Back ⌘[ · Forward ⌘] · Go To… ⌘K · Overview ⌘1 · Needs Attention ⌘2 · Transactions ⌘3 · Spending ⌘4 · Bills & Income ⌘5 · Budgets ⌘6 · Investments ⌘7 · Accounts ⌘8 · Next Account ⌥⌘↓ · Previous Account ⌥⌘↑ · Previous Period ⌥⌘← · Next Period ⌥⌘→ |
+| Account | Sync Now ⌘R · Sync All Accounts ⇧⌘R · Reconcile… · Rename… · Account Type… · Minimum Balance… · Credit Limit… · Statement Closing Day… · Kind and Tax Type… · Holdings Settings… · Secured By… · Starting Balance from Bank… · Bank Feed Settings… · New Account… · Match Split Entries… · Holdings ▸ · Loan ▸ · Property ▸ · Add to Favorites · Hide Account · Close Account… |
+| Transaction | Edit ↩ · Category… ⌘L · Send to AI for Categorization · Split… ⌥⌘L · Remove Split… · Confirm Category · Mark as Cleared ⌃⌘C · Confirm Match ⌘↩ · Not This One · Find Transfer… · Unlink Transfer… · Undo Match… · Undo Entry… · Accept Adjustment… · Decide ▸ · Schedule ▸ · Go to Schedule · Open in Register · Mark Paid… · Post · Show History ⌘I · Void… · Restore |
+| Agent | Ask About Selection… ⇧⌘A · Have Agent Change… ⌥⇧⌘A · Ask About This Page · Add to Question · Show or Hide Agent ⌥⌘A · New Thread · Requests · Connect an Agent… |
+| Window | Minimize ⌘M · Zoom · Show Previous Tab · Show Next Tab · Move Tab to New Window · Merge All Windows · Bring All to Front |
+| Help | Search · Purser Help · Keyboard Shortcuts · What's New · Copy Logs · Report a Problem… |

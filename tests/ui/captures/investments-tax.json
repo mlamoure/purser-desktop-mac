@@ -1,0 +1,4 @@
+{
+  "test": "TaxCaptureTests/testTax",
+  "web": "investments?tab=tax"
+}

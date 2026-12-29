@@ -1,0 +1,7 @@
+{
+  "test": "InvestmentsCaptureTests/testByAssetClass",
+  "web": "investments",
+  "press": [
+    "Asset class"
+  ]
+}

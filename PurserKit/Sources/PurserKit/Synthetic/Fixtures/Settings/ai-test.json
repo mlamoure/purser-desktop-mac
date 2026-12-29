@@ -1,0 +1,1 @@
+{"ok":false,"reachable":false,"authenticated":null,"model_listed":null,"answered":null,"network":"this_machine","key_sent":false,"elapsed_ms":null,"message":"Could not reach 127.0.0.1:9 (ConnectError). If Purser runs in Docker, localhost is the Purser container itself: use host.docker.internal or the host's address.","warning":null}

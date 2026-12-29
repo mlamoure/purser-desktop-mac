@@ -1,0 +1,4 @@
+{
+  "test": "ShellTests/testCapture",
+  "web": "accounts"
+}

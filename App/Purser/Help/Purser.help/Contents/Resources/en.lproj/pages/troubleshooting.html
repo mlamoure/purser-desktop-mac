@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>If something goes wrong</title>
+<meta name="description" content="What to do when Purser cannot connect, and how to report a problem.">
+<meta name="keywords" content="problem, error, offline, connect, certificate, identity changed, version, local network, logs, report, bug">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav><a href="../index.html">Purser Help</a></nav>
+<h1><a name="troubleshooting"></a>If something goes wrong</h1>
+<h2>Purser cannot reach the server</h2>
+<ul>
+<li>Open your server's address in a browser on this Mac. If that fails too, the server or the network is the cause. If it shows a certificate warning, do not go past it.</li>
+<li>If the server is on your own network, check that Purser is allowed under Privacy &amp; Security › Local Network in System Settings.</li>
+<li>The address must start with https. Purser for Mac never connects without it.</li>
+</ul>
+<h2>The server's identity changed</h2>
+<p>Purser trusts only the certificate you confirmed. If you installed the server again, connect with a new link. If you did not, do not connect: something may be reading along. Try again on a network you trust.</p>
+<h2>The versions do not fit</h2>
+<p>The app and the server are released together. Update the server first, then the app: download the new version, quit Purser, and drag the new Purser to the Applications folder in place of the old one. You stay signed in. <span class="menu">Purser › About Purser</span> shows both versions.</p>
+<h2>You have to sign in again each time</h2>
+<p>Purser keeps the sign-in in your keychain. If macOS asks whether Purser may use it, allow it.</p>
+<h2>A command is dimmed</h2>
+<p>It does not apply to what is selected or to the page in front. For some commands, holding the pointer over the item in the menu says why.</p>
+<h2>Report a problem</h2>
+<p><span class="menu">Help › Report a Problem…</span> says how to report one. <span class="menu">Help › Copy Logs</span> puts Purser's logs on the clipboard for your report. They hold no payees, amounts or passwords, and nothing is sent until you send it.</p>
+</body>
+</html>

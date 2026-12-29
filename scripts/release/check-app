@@ -1,0 +1,59 @@
+#!/bin/bash
+# Fails unless an app is signed as a release must be: the hardened runtime, exactly the entitlements it
+# should have, and no code in it that would need a signature of its own.
+#
+#   scripts/release/check-app build/release/Purser.app
+#
+# An ad hoc build has the entitlements in App/Config/Purser.entitlements. One signed with a Developer ID
+# also has those that scripts/release/entitlements takes from the provisioning profile inside the app;
+# without them its sign-in would go to the login keychain, so a release without a profile fails.
+set -euo pipefail
+[ $# -eq 1 ] || { echo "usage: scripts/release/check-app <app>" >&2; exit 2; }
+repository="$(cd "$(dirname "$0")/../.." && pwd)"
+app=$(cd "$1" && pwd)
+profile="$app/Contents/embedded.provisionprofile"
+work=$(mktemp -d "${TMPDIR:-/tmp}/purser-check.XXXXXX")
+trap 'rm -rf "$work"' EXIT
+bad=0
+wrong() { echo "error: $*" >&2; bad=1; }
+
+said=$(codesign --verify --deep --strict "$app" 2>&1) || wrong "the signature is not valid: $said"
+signature=$(codesign -dvv "$app" 2>&1) || true
+grep -q '^CodeDirectory .*flags=[^ ]*[(,]runtime[,)]' <<<"$signature" ||
+  wrong "the app does not have the hardened runtime"
+
+wanted="$repository/App/Config/Purser.entitlements"
+if [ -e "$profile" ]; then
+  # Writes the certificates as cert0, cert1 and so on; the first is the one that signed.
+  (cd "$work" && codesign -d --extract-certificates=cert "$app" 2>/dev/null) || true
+  bundle=$(plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist")
+  if [ ! -s "$work/cert0" ]; then
+    wrong "the app has a provisioning profile and no certificate in its signature"
+  elif "$repository/scripts/release/entitlements" "$bundle" "$profile" "$work/cert0" >"$work/wanted"; then
+    wanted="$work/wanted"
+  else
+    bad=1
+  fi
+elif grep -q '^Authority=' <<<"$signature"; then
+  wrong "the app has no provisioning profile, so its sign-in would go to the login keychain"
+fi
+
+# One line for each entitlement, such as "com.apple.security.print true".
+lines() {
+  python3 -c 'import json, plistlib, sys
+data = sys.stdin.buffer.read()
+for key, value in sorted((plistlib.loads(data) if data else {}).items()): print(key, json.dumps(value))'
+}
+lines <"$wanted" >"$work/wanted.txt"
+{ codesign -d --entitlements - --xml "$app" 2>/dev/null || true; } | lines >"$work/has.txt"
+diff "$work/wanted.txt" "$work/has.txt" >"$work/difference" || {
+  wrong "the app's entitlements are not those of a release (< missing, > too many):"
+  grep '^[<>]' "$work/difference" >&2
+}
+
+nested=$(find "$app/Contents" \( -name '*.framework' -o -name '*.dylib' -o -name '*.xpc' -o -name '*.appex' \
+  -o -name '*.app' \) -print | head -3)
+[ -z "$nested" ] || wrong "there is code in the app that scripts/release/build does not sign: $nested"
+
+[ $bad -eq 0 ] && echo "ok    signature, hardened runtime and entitlements"
+exit $bad

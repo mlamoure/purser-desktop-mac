@@ -1,0 +1,7 @@
+{
+  "test": "AccountCaptureTests/testBrokerage",
+  "web": "accounts/{assets.brokerage}",
+  "press": [
+    "Register"
+  ]
+}

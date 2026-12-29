@@ -1,0 +1,4 @@
+{
+  "test": "InvestmentsCaptureTests/testAccount",
+  "web": "accounts/{assets.roth_ira}"
+}

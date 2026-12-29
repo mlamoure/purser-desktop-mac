@@ -1,0 +1,4 @@
+{
+  "test": "InvestmentsCaptureTests/testPerformanceColumns",
+  "web": "investments"
+}

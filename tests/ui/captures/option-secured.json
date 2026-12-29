@@ -1,0 +1,4 @@
+{
+  "test": "AccountOptionsCaptureTests/testSecured",
+  "web": "accounts/{liabilities.mortgage}"
+}

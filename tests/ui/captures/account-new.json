@@ -1,0 +1,7 @@
+{
+  "test": "AccountEditingCaptureTests/testNew",
+  "web": "accounts/{assets.harbor_checking}",
+  "press": [
+    "Add transaction"
+  ]
+}

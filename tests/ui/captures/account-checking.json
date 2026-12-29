@@ -1,0 +1,4 @@
+{
+  "test": "AccountCaptureTests/testChecking",
+  "web": "accounts/{assets.harbor_checking}"
+}

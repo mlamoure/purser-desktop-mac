@@ -1,0 +1,8 @@
+{
+  "test": "AccountOptionsCaptureTests/testFeed",
+  "web": "accounts/{assets.harbor_checking}",
+  "press": [
+    "Account options",
+    "Bank feed settings"
+  ]
+}

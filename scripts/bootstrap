@@ -1,0 +1,32 @@
+#!/bin/bash
+# Names what this Mac is missing to build Purser for Mac. Installs nothing.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+
+missing=0
+need() { echo "missing: $1"; missing=1; }
+
+[ "$(uname -s)" = Darwin ] || { echo "Purser for Mac builds on a Mac only."; exit 1; }
+[ "$(uname -m)" = arm64 ] || need "an Apple silicon Mac"
+
+if version=$(xcodebuild -version 2>/dev/null | sed -n 's/^Xcode //p') && [ -n "$version" ]; then
+  [ "${version%%.*}" -ge 27 ] || need "Xcode 27 or later (this is $version)"
+  xcodebuild -license check >/dev/null 2>&1 ||
+    need "agreement to Xcode's licence: sudo xcodebuild -license accept"
+  # Builds and app tests work without it, so it is worth knowing but does not fail the check.
+  xcodebuild -checkFirstLaunchStatus >/dev/null 2>&1 ||
+    echo "note: Xcode's first-launch setup is incomplete (sudo xcodebuild -runFirstLaunch)"
+else
+  need "Xcode 27 or later, selected with: sudo xcode-select -s /Applications/Xcode.app"
+fi
+swift format --version >/dev/null 2>&1 || need "swift format (part of Xcode)"
+command -v xcodegen >/dev/null || need "XcodeGen: brew install xcodegen"
+if command -v git >/dev/null; then
+  # The pinned PurserKit package, and a Python that is new enough for its scripts and these.
+  problem=$(bash -c 'source scripts/lib/kit.sh' scripts/bootstrap 2>&1) || need "${problem#error: }"
+else
+  need "Git (part of Xcode's command line tools)"
+fi
+
+[ $missing -eq 0 ] && echo "ok    everything needed is installed"
+exit $missing

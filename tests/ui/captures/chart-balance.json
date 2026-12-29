@@ -1,0 +1,4 @@
+{
+  "test": "ChartsTests/testCaptureBalance",
+  "web": "accounts/{assets.checking}"
+}

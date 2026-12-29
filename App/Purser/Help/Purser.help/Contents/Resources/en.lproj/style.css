@@ -1,0 +1,20 @@
+:root { color-scheme: light dark; }
+body {
+  font: 13px/1.5 -apple-system, system-ui, sans-serif;
+  max-width: 42em; margin: 0 auto; padding: 20px 24px 40px;
+  color: CanvasText; background: Canvas;
+}
+h1 { font-size: 22px; line-height: 1.25; margin: 0 0 10px; }
+h2 { font-size: 15px; margin: 26px 0 6px; }
+p, ul, ol, table { margin: 0 0 10px; }
+ul, ol { padding-left: 22px; }
+li { margin-bottom: 4px; }
+a { color: LinkText; }
+.menu { font-weight: 600; }
+kbd { font: inherit; white-space: nowrap; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; vertical-align: top; padding: 5px 12px 5px 0; border-bottom: 1px solid color-mix(in srgb, CanvasText 18%, transparent); }
+nav { font-size: 11px; margin-bottom: 14px; }
+.topics { list-style: none; padding: 0; }
+.topics li { margin-bottom: 10px; }
+.topics span { display: block; }

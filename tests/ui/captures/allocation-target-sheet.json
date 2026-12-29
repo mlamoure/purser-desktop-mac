@@ -1,0 +1,23 @@
+{
+  "test": "AnalysisCaptureTests/testTargetSheet",
+  "web": "investments?tab=allocation",
+  "press": [
+    "Set a target",
+    [
+      "US stocks",
+      "55"
+    ],
+    [
+      "International stocks",
+      "25"
+    ],
+    [
+      "Bonds",
+      "15"
+    ],
+    [
+      "Cash",
+      "4"
+    ]
+  ]
+}

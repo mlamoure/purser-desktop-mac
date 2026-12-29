@@ -1,0 +1,6 @@
+# project.yml with PurserKit from the checkout that PURSERKIT_PATH names, for work on both at once.
+# The scripts choose this file when that is set.
+include: project.yml
+packages:
+  PurserKit:REPLACE:
+    path: ${PURSERKIT_PATH}

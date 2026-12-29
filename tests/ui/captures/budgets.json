@@ -1,0 +1,4 @@
+{
+  "test": "BudgetsTests/testCapture",
+  "web": "budgets"
+}

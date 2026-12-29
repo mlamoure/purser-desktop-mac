@@ -1,0 +1,100 @@
+#!/bin/bash
+# Has Apple check a signed disk image, in steps that can be hours apart.
+#
+#   scripts/release/notarize submit [<image>]             # sends it, notes Apple's id beside it, returns
+#   scripts/release/notarize status [<image>]             # what Apple says now
+#   scripts/release/notarize finish [--wait <minutes>] [<image>]
+#                       # once accepted: puts Apple's ticket into the image and asks Gatekeeper about it
+#
+# The image is build/release/Purser-<version>.dmg when none is named. The answer is the exit status:
+# 0 accepted (or sent), 3 still in progress, 1 refused, with Apple's reasons.
+#
+# Reads an App Store Connect API key: PURSER_NOTARY_KEY_FILE (the .p8 file), PURSER_NOTARY_KEY_ID and
+# PURSER_NOTARY_ISSUER_ID.
+set -euo pipefail
+here=$PWD
+cd "$(dirname "$0")/../.."
+root=$PWD
+
+stop() { echo "error: $*" >&2; exit 1; }
+usage() { echo "usage: scripts/release/notarize submit|status|finish [--wait <minutes>] [<image>]" >&2; exit 2; }
+
+command=${1:-}
+case $command in submit | status | finish) shift ;; *) usage ;; esac
+minutes=0
+if [ "${1:-}" = --wait ]; then
+  minutes=${2:-}
+  [ "$command" = finish ] && [[ $minutes =~ ^[0-9]+$ ]] || usage
+  shift 2
+fi
+[ $# -le 1 ] || usage
+if [ $# -eq 1 ]; then
+  cd "$here"
+  image=$1
+else
+  image="$root/build/release/Purser-$(sed -n 's/^MARKETING_VERSION *= *//p' App/Config/Version.xcconfig).dmg"
+fi
+[ -f "$image" ] || stop "there is no disk image at $image"
+[ -f "${PURSER_NOTARY_KEY_FILE:-}" ] && [ -n "${PURSER_NOTARY_KEY_ID:-}" ] && [ -n "${PURSER_NOTARY_ISSUER_ID:-}" ] ||
+  stop "PURSER_NOTARY_KEY_FILE, PURSER_NOTARY_KEY_ID and PURSER_NOTARY_ISSUER_ID must name an App Store Connect API key"
+
+record="$image.submission"  # Apple's id, then the checksum of what was sent
+checksum() { shasum -a 256 "$image" | cut -d ' ' -f 1; }
+apple() {
+  local what=$1
+  shift
+  xcrun notarytool "$what" "$@" --key "$PURSER_NOTARY_KEY_FILE" --key-id "$PURSER_NOTARY_KEY_ID" \
+    --issuer "$PURSER_NOTARY_ISSUER_ID"
+}
+field() { plutil -extract "$1" raw -o - - 2>/dev/null; }
+finish_later() { echo "Later: scripts/release/notarize finish $image"; }
+
+if [ "$command" = submit ]; then
+  [ ! -f "$record" ] ||
+    stop "this image was sent before, as $(head -1 "$record"); to send it again, delete $record"
+  grep -q '^Authority=Developer ID Application' <<<"$(codesign -dvv "$image" 2>&1)" ||
+    stop "the image is not signed with a Developer ID, so Apple would refuse it"
+  sum=$(checksum)
+  answer=$(apple submit "$image" --output-format json) || stop "Apple did not take the image: $answer"
+  id=$(field id <<<"$answer") || stop "Apple's answer has no id: $answer"
+  printf '%s\n%s\n' "$id" "$sum" >"$record"
+  echo "sent  $id"
+  finish_later
+  exit
+fi
+
+[ -f "$record" ] || stop "this image was not sent yet: scripts/release/notarize submit $image"
+id=$(head -1 "$record")
+if [ "$minutes" -gt 0 ]; then
+  echo "waiting for Apple, up to $minutes minutes"
+  # It fails when the time is over, too; what Apple says is asked below.
+  apple wait "$id" --timeout "${minutes}m" >/dev/null 2>&1 || true
+fi
+answer=$(apple info "$id" --output-format json) || stop "Apple does not answer about $id: $answer"
+state=$(field status <<<"$answer") || stop "Apple's answer has no status: $answer"
+echo "$state  $id"
+case $state in
+  Accepted) ;;
+  "In Progress") finish_later; exit 3 ;;
+  *)
+    echo "error: Apple refused the image; its log:" >&2
+    apple log "$id" >&2 || true
+    exit 1 ;;
+esac
+[ "$command" = finish ] || exit 0
+
+if ! xcrun stapler validate -q "$image" >/dev/null 2>&1; then
+  [ "$(checksum)" = "$(sed -n 2p "$record")" ] ||
+    stop "the image is not the one that was sent as $id: it was made again or changed since"
+  said=$(xcrun stapler staple "$image" 2>&1) || stop "stapler: $said"
+  said=$(xcrun stapler validate "$image" 2>&1) || stop "stapler: $said"
+fi
+echo "ok    Apple's ticket is in the image"
+said=$(spctl --assess --type open --context context:primary-signature -vv "$image" 2>&1) ||
+  stop "Gatekeeper refuses the image: $said"
+echo "ok    Gatekeeper accepts the image"
+# The app that scripts/release/build put into the image. Looking into the image would mount it here.
+app="$(dirname "$image")/Purser.app"
+[ -d "$app" ] || stop "the app that is in the image is not beside it, so Gatekeeper was not asked about it"
+said=$(spctl --assess --type execute -vv "$app" 2>&1) || stop "Gatekeeper refuses the app: $said"
+echo "ok    Gatekeeper accepts the app"

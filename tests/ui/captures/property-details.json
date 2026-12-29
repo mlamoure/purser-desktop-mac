@@ -1,0 +1,7 @@
+{
+  "test": "LoanPropertyCaptureTests/testDetails",
+  "web": "accounts/{assets.home}",
+  "press": [
+    "Edit details"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "test": "ImportTests/testCaptureAccounts",
+  "web": "import",
+  "press": [
+    [
+      "File to import",
+      "Import/Household-quicken.data"
+    ],
+    [
+      "Filter accounts",
+      ""
+    ]
+  ]
+}

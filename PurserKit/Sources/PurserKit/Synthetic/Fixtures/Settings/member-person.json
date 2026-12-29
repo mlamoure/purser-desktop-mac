@@ -1,0 +1,1 @@
+{"user":{"id":"46996691-7028-40f3-b635-48ce6511e938","email":"kim@example.com","display_name":"Kim Example","role":"member","has_password":true,"has_oidc":false,"oidc_issuer":null,"created_at":"2026-12-27T05:08:18.765522Z","password_reset_expires_at":null},"token_name":"session:purser-mac:kim@example.com","scopes":["read","write"],"redacted_reads":false,"inert":false}

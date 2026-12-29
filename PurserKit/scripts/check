@@ -1,0 +1,39 @@
+#!/bin/bash
+# The gate before every push: format, script tests, that only one file makes network connections,
+# that no retired word is shown, that the generated client is current, the tests, that they left
+# nothing on this Mac, and that the package builds for iPhone and iPad.
+#
+#   scripts/check
+#
+# Prints one line per step, or the errors of the step that failed. Never opens a window.
+set -euo pipefail
+source "$(dirname "$0")/lib/common.sh"
+
+[ $# -eq 0 ] || { echo "usage: scripts/check" >&2; exit 2; }
+
+step "format" format format_lint
+step "script tests" scripts "$python" -m unittest discover -s Tests/scripts
+step "network connections" sessions "$python" scripts/lib/check_sessions.py
+step "words" words "$python" scripts/lib/check_words.py
+
+start_watching
+package_tests() {
+  step "package tests" package swift test \
+    --scratch-path "$build/PurserKit" --cache-path "$build/PackageCache/swiftpm"
+}
+# Compiles only: no test runs there, and no iPhone, simulator or signing is needed.
+mobile_build() {
+  step "builds for iPhone and iPad" mobile xcodebuild -scheme PurserKit \
+    -destination 'generic/platform=iOS' -derivedDataPath "$build/DerivedData" \
+    -packageCachePath "$build/PackageCache/xcode" build
+}
+
+# None needs another's output, so they run together. All finish, so one run shows every error. The
+# version is checked too: it is the first step of generate-api.
+scripts/generate-api --check & client=$!
+package_tests & package=$!
+mobile_build & mobile=$!
+failed=0
+for job in $client $package $mobile; do wait $job || failed=1; done
+watches || failed=1
+exit $failed

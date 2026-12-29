@@ -1,0 +1,4 @@
+{
+  "test": "SettingsAdministratorsCaptureTests/testCaptureAuditFilter",
+  "web": "settings/audit"
+}

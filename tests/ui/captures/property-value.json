@@ -1,0 +1,7 @@
+{
+  "test": "LoanPropertyCaptureTests/testValue",
+  "web": "accounts/{assets.home}",
+  "press": [
+    "Record value"
+  ]
+}

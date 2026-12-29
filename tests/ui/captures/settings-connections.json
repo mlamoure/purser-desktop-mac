@@ -1,0 +1,4 @@
+{
+  "test": "SettingsDataTests/testCaptureConnections",
+  "web": "settings/connections"
+}

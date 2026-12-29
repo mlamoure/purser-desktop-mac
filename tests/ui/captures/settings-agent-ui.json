@@ -1,0 +1,4 @@
+{
+  "test": "SettingsCaptureTests/testIntegration",
+  "web": "settings/agents/ui-integration"
+}

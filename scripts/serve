@@ -1,0 +1,7 @@
+#!/bin/bash
+# The synthetic Purser server the UI tests and captures use: scripts/serve up|down|status|check
+set -euo pipefail
+here=$PWD
+source "$(dirname "$0")/lib/kit.sh"
+cd "$here"  # a path among the arguments is relative to it
+exec "$python" "$root/tests/ui/server/serve.py" "$@"

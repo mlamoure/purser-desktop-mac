@@ -1,0 +1,10 @@
+{
+  "test": "ImportTests/testCaptureRefused",
+  "web": "import",
+  "press": [
+    [
+      "File to import",
+      "Import/Notes-quicken.data"
+    ]
+  ]
+}

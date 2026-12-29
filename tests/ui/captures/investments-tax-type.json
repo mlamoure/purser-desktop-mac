@@ -1,0 +1,7 @@
+{
+  "test": "InvestmentsCaptureTests/testByTaxType",
+  "web": "investments",
+  "press": [
+    "Tax type"
+  ]
+}

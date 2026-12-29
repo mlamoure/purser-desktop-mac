@@ -1,0 +1,4 @@
+{
+  "test": "InvestmentsCaptureTests/testAwards",
+  "web": "accounts/{assets.stock_plan}/holdings/EXCO"
+}

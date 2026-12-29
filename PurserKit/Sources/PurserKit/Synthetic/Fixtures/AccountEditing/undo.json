@@ -1,0 +1,311 @@
+[
+ {
+  "kind": "memo, manual",
+  "undo": "PATCH /transactions/{id}",
+  "refused": null,
+  "row": [],
+  "history_lines": 2,
+  "history": true
+ },
+ {
+  "kind": "payee, manual",
+  "undo": "PATCH /transactions/{id}",
+  "refused": null,
+  "row": [],
+  "history_lines": 2,
+  "history": true
+ },
+ {
+  "kind": "amount, manual",
+  "undo": "PATCH /transactions/{id}",
+  "refused": null,
+  "row": [
+   "postings.account_id",
+   "postings.account_path",
+   "postings.amount",
+   "postings.id"
+  ],
+  "history_lines": 2,
+  "history": true
+ },
+ {
+  "kind": "category, manual",
+  "undo": "PATCH /transactions/{id}",
+  "refused": null,
+  "row": [
+   "postings.account_id",
+   "postings.account_path",
+   "postings.amount",
+   "postings.id"
+  ],
+  "history_lines": 2,
+  "history": true
+ },
+ {
+  "kind": "date, manual",
+  "undo": "PATCH /transactions/{id}",
+  "refused": null,
+  "row": [],
+  "history_lines": 2,
+  "history": true
+ },
+ {
+  "kind": "split, manual, category named",
+  "undo": "DELETE /transactions/{id}/split?category=expenses.home.improvement",
+  "refused": null,
+  "row": [
+   "postings.id"
+  ],
+  "history_lines": 2,
+  "history": true
+ },
+ {
+  "kind": "remove split, manual",
+  "undo": "PUT /transactions/{id}/split",
+  "refused": null,
+  "row": [
+   "postings.id"
+  ],
+  "history_lines": 2,
+  "history": true
+ },
+ {
+  "kind": "split, manual",
+  "undo": "DELETE /transactions/{id}/split",
+  "refused": null,
+  "row": [
+   "category_path",
+   "postings.account_id",
+   "postings.account_path",
+   "postings.id"
+  ],
+  "history_lines": 2,
+  "history": true
+ },
+ {
+  "kind": "category, pending bank transaction",
+  "undo": "PATCH /transactions/{id}",
+  "refused": null,
+  "row": [
+   "category_source"
+  ],
+  "history_lines": 2,
+  "history": true
+ },
+ {
+  "kind": "memo, posted",
+  "undo": "PUT /transactions/{id}/memo",
+  "refused": null,
+  "row": [],
+  "history_lines": 2,
+  "history": true
+ },
+ {
+  "kind": "amount, posted",
+  "undo": "POST /transactions/edits/c478af4f-5807-43a8-8df8-5c0a3b3a6cf1/undo",
+  "refused": null,
+  "row": [
+   "balance",
+   "content_hash",
+   "created_at",
+   "created_by",
+   "postings.id",
+   "source_fetch_id"
+  ],
+  "history_lines": 4,
+  "history": true
+ },
+ {
+  "kind": "category, posted",
+  "undo": "PATCH /transactions/{id}",
+  "refused": null,
+  "row": [
+   "content_hash",
+   "created_at",
+   "created_by",
+   "origin",
+   "postings.id",
+   "source_fetch_id"
+  ],
+  "history_lines": 2,
+  "history": true
+ },
+ {
+  "kind": "void, posted",
+  "undo": "POST /transactions/{id}/restore",
+  "refused": null,
+  "row": [
+   "content_hash",
+   "created_at",
+   "created_by",
+   "origin",
+   "postings.id",
+   "source_fetch_id"
+  ],
+  "history_lines": 2,
+  "history": true
+ },
+ {
+  "kind": "restore",
+  "undo": "POST /transactions/{id}/void",
+  "refused": null,
+  "row": [
+   "created_at",
+   "postings.id",
+   "void.at",
+   "void.void_id"
+  ],
+  "history_lines": 2,
+  "history": true
+ },
+ {
+  "kind": "remove split, posted",
+  "undo": "PUT /transactions/{id}/split",
+  "refused": null,
+  "row": [
+   "balance",
+   "created_at",
+   "created_by",
+   "postings.id",
+   "postings.memo",
+   "split.lines.memo"
+  ],
+  "history_lines": 2,
+  "history": true
+ },
+ {
+  "kind": "delete, manual",
+  "undo": "POST /transactions/{id}/restore",
+  "refused": "transaction bd0380ff-69a4-470a-8b42-17e34621f208 is not voided; there is nothing to restore",
+  "row": [
+   "balance",
+   "clearing_date",
+   "clearing_status",
+   "listed",
+   "status",
+   "waiting_for_bank"
+  ],
+  "history_lines": 1,
+  "history": true
+ },
+ {
+  "kind": "reject match",
+  "undo": "POST /suggestions/2ee8bb65-7fbc-4255-8855-f2faf852742b/undo",
+  "refused": null,
+  "row": [],
+  "history_lines": 1,
+  "history": true
+ },
+ {
+  "kind": "confirm match",
+  "undo": "POST /suggestions/3677ed5d-9b94-4a09-9318-9af42db05352/undo",
+  "refused": null,
+  "row": [
+   "content_hash",
+   "created_at",
+   "created_by",
+   "origin",
+   "postings.id"
+  ],
+  "history_lines": 7,
+  "history": true
+ },
+ {
+  "kind": "mark paid",
+  "undo": "POST /matching/15f6c849-b0b5-4280-afb4-e2b4221169d7/unmatch",
+  "refused": null,
+  "row": [
+   "balance",
+   "content_hash",
+   "created_at",
+   "created_by",
+   "origin",
+   "postings.id",
+   "source_fetch_id"
+  ],
+  "history_lines": 6,
+  "history": true
+ },
+ {
+  "kind": "not a transfer",
+  "undo": "POST /suggestions/c025f093-a06d-4e35-8791-749ee1bc9c43/undo",
+  "refused": "only a match or split_backing card's decision can be undone",
+  "row": [
+   "transfer_card"
+  ],
+  "history_lines": 0,
+  "history": false
+ },
+ {
+  "kind": "link transfer",
+  "undo": "POST /transactions/{id}/unlink-transfer",
+  "refused": null,
+  "row": [
+   "created_at",
+   "created_by",
+   "postings.id"
+  ],
+  "history_lines": 0,
+  "history": false
+ },
+ {
+  "kind": "unlink transfer",
+  "undo": "POST /matching/confirm-transfer",
+  "refused": null,
+  "row": [
+   "created_at",
+   "postings.id"
+  ],
+  "history_lines": 0,
+  "history": true
+ },
+ {
+  "kind": "override",
+  "undo": "POST /transactions/{id}/reset-instance",
+  "refused": null,
+  "row": [],
+  "history_lines": 2,
+  "history": true
+ },
+ {
+  "kind": "skip",
+  "undo": "POST /transactions/{id}/restore",
+  "refused": "transaction 9dd3af64-07e1-4509-8e7a-3fea291b56ad is not voided; there is nothing to restore",
+  "row": [
+   "listed",
+   "status"
+  ],
+  "history_lines": 1,
+  "history": true
+ },
+ {
+  "kind": "enter",
+  "undo": "POST /transactions/{id}/reset-instance",
+  "refused": "not a live schedule instance",
+  "row": [
+   "balance",
+   "status",
+   "waiting_for_bank"
+  ],
+  "history_lines": 1,
+  "history": true
+ },
+ {
+  "kind": "post",
+  "undo": "POST /transactions/{id}/reset-instance",
+  "refused": "not a live schedule instance",
+  "row": [
+   "status"
+  ],
+  "history_lines": 1,
+  "history": true
+ },
+ {
+  "kind": "cleared mark",
+  "undo": "PUT /transactions/{id}/cleared",
+  "refused": null,
+  "row": [],
+  "history_lines": 2,
+  "history": true
+ }
+]

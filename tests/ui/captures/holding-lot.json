@@ -1,0 +1,4 @@
+{
+  "test": "InvestmentsCaptureTests/testLot",
+  "web": "accounts/{assets.retirement_plan}/holdings/EXTM"
+}

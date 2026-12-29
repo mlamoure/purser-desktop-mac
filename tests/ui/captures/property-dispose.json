@@ -1,0 +1,7 @@
+{
+  "test": "LoanPropertyCaptureTests/testDispose",
+  "web": "accounts/{assets.home}",
+  "press": [
+    "Sell or dispose"
+  ]
+}

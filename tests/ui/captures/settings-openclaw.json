@@ -1,0 +1,7 @@
+{
+  "test": "SettingsCaptureTests/testEvents",
+  "web": "settings/agents/events",
+  "press": [
+    "Add for OpenClaw"
+  ]
+}

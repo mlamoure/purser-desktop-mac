@@ -1,0 +1,4 @@
+{
+  "test": "SettingsDataTests/testCaptureCategories",
+  "web": "settings/categories"
+}

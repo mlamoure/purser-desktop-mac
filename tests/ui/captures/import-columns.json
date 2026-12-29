@@ -1,0 +1,10 @@
+{
+  "test": "ImportTests/testCaptureColumns",
+  "web": "import",
+  "press": [
+    [
+      "File to import",
+      "Import/Card export.csv"
+    ]
+  ]
+}

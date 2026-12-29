@@ -1,0 +1,15 @@
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+*.xcresult
+/tests/ui/out/
+/tests/ui/cache/
+__pycache__/
+*.xcodeproj
+STATUS-*.md
+PR-*.md
+REVIEW-*.md

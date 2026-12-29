@@ -1,0 +1,7 @@
+{
+  "test": "AccountEditingCaptureTests/testMatch",
+  "web": "accounts/{assets.checking}",
+  "press": [
+    "Recommended match"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "test": "TaxCaptureTests/testImportColumns",
+  "web": "accounts/{assets.taxable_brokerage}?tab=tax",
+  "press": [
+    "Import lots",
+    [
+      "File",
+      "build/lots/columns.csv"
+    ]
+  ]
+}
