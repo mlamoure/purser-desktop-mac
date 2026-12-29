@@ -197,9 +197,15 @@ extension TableController {
         guard childRows != nil else { return nil }
         func search(_ node: Node) -> Node? {
             if node.row?.id == id { return node }
-            return lines(of: node).lazy.compactMap(search).first
+            for line in lines(of: node) {
+                if let found = search(line) { return found }
+            }
+            return nil
         }
-        return made.indices.lazy.compactMap { search(self.topLine($0)) }.first
+        for index in made.indices {
+            if let found = search(topLine(index)) { return found }
+        }
+        return nil
     }
 
     /// The line's row in the view; nil inside a closed row.

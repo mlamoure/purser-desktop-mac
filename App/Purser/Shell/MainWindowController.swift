@@ -344,10 +344,15 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
         return super.supplementalTarget(forAction: action, sender: sender)
     }
 
+    /// A loop, as in every search here that calls itself: `lazy.compactMap(…).first` looks twice at
+    /// what it finds, and so twice as often with every level (#152).
     static func table(in view: NSView) -> (any TableHosting)? {
         if view.isHidden { return nil }
         if let table = view as? any TableHosting, table.hasMenus { return table }
-        return view.subviews.lazy.compactMap(table).first
+        for part in view.subviews {
+            if let found = table(in: part) { return found }
+        }
+        return nil
     }
 
     // The tab bar's own button.

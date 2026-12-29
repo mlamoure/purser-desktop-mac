@@ -19,12 +19,15 @@ extension MainWindowController: RowSharing, NSUserInterfaceValidations {
         return Self.sharingTable(in: page.view)
     }
 
-    private static func sharingTable(in view: NSView) -> (any TableHosting)? {
+    static func sharingTable(in view: NSView) -> (any TableHosting)? {
         if view.isHidden { return nil }
         if let table = view as? any TableHosting {
             return table.choices?.canShare == true ? table : nil
         }
-        return view.subviews.lazy.compactMap(sharingTable).first
+        for part in view.subviews {
+            if let found = sharingTable(in: part) { return found }
+        }
+        return nil
     }
 
     func shareSelection() {

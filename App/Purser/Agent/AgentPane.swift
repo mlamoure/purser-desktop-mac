@@ -224,10 +224,13 @@ final class AgentPane: NSViewController {
         }
     }
 
-    private static func table(in view: NSView) -> NSTableView? {
+    static func table(in view: NSView) -> NSTableView? {
         if view.isHidden { return nil }
         if let table = view as? NSTableView { return table }
-        return view.subviews.lazy.compactMap(table).first
+        for part in view.subviews {
+            if let found = table(in: part) { return found }
+        }
+        return nil
     }
 
     /// The last selected row in sight.

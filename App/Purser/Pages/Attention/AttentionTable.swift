@@ -99,11 +99,14 @@ final class AttentionTable: NSTableView, TableHosting {
         return window?.makeFirstResponder(control) == true
     }
 
-    private static func control(in view: NSView) -> NSView? {
+    static func control(in view: NSView) -> NSView? {
         if view.isHidden { return nil }
         if let field = view as? NSTextField, field.isEditable, field.isEnabled { return field }
         if let choice = view as? RadioChoice, choice.isEnabled { return choice }
-        return view.subviews.lazy.compactMap(control).first
+        for part in view.subviews {
+            if let found = control(in: part) { return found }
+        }
+        return nil
     }
 }
 
