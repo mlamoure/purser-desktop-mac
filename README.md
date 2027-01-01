@@ -155,6 +155,23 @@ devices there. Purser needs that to reach the server.
 Purser for Mac talks only to your own Purser server. It has no AI of its own
 and sends nothing anywhere else: no telemetry, no crash reports.
 
+## Contributing
+
+Pull requests, bug reports and ideas are all welcome.
+
+Purser for Mac is developed in a private repository and published here one
+release at a time, so a pull request isn't merged with GitHub's button. It is
+reviewed, applied there, and closed here when the release that carries it is
+out. The release notes credit you.
+
+By opening a pull request you agree that:
+
+- the contribution is your own work, or you have the right to submit it;
+- you keep its copyright, and it is licensed under this app's licence, the
+  [PolyForm Noncommercial License 1.0.0](LICENSE);
+- Mike Lamoureux may also license it on other terms as part of Purser, for
+  example to give someone permission for commercial use.
+
 ## Help and licence
 
 The [apps guide](https://mlamoure.github.io/purser/how-to/clients/) has more on
@@ -167,11 +184,6 @@ what you did, what you expected and what happened instead. **Help → Copy Logs*
 puts the app's logs on the clipboard for your report; they name the versions
 of the app, the server and macOS. Anyone can read a report, so leave out names,
 amounts, connection links and your server's address.
-
-Bug reports and ideas help the most today. Code contributions will open once
-contribution terms are published. Until then, a pull request is read as a
-proposal: it isn't merged, but what it proposes may be built here, with credit
-to you in the release notes.
 
 ### Build it yourself
 
